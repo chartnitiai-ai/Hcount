@@ -1,0 +1,6 @@
+{
+  "name": "Head Count",
+  "description": "A feature-rich, mobile-friendly head counting and venue occupancy tracker with Big Tap mode, multi-category tracking, real-time capacity alerts, audio-haptic feedback, and activity logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
