@@ -149,10 +149,10 @@ export default function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isResetModalOpen || isChangePasswordModalOpen) return;
 
-      if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === '+') {
+      if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === '+' || e.code === 'NumpadAdd') {
         e.preventDefault();
         handleIncrement(1);
-      } else if (e.key === 'ArrowDown' || e.key === '-') {
+      } else if (e.key === 'ArrowDown' || e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' || e.code === 'Minus') {
         e.preventDefault();
         handleDecrement(1);
       } else if (e.key.toLowerCase() === 'r' && count > 0) {
@@ -305,15 +305,16 @@ export default function App() {
           <span className="text-sm sm:text-base opacity-70">+</span>5
         </button>
 
-        {/* -1 Button */}
+        {/* Minus (-) Button */}
         <button
           id="btn-sub-1"
           disabled={count <= 0}
           onClick={() => handleDecrement(1)}
-          className="py-4 sm:py-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/60 hover:bg-rose-950/20 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed text-rose-400 font-extrabold text-xl sm:text-2xl flex items-center justify-center gap-1 shadow-lg transition-all cursor-pointer"
+          className="py-4 sm:py-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/60 hover:bg-rose-950/20 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed text-rose-400 font-extrabold text-2xl sm:text-3xl flex items-center justify-center shadow-lg transition-all cursor-pointer"
+          title="Subtract 1 (-)"
+          aria-label="Subtract 1"
         >
-          <Minus className="w-5 h-5 sm:w-6 sm:h-6" />
-          <span>1</span>
+          <Minus className="w-6 h-6 sm:w-7 sm:h-7 stroke-[3]" />
         </button>
       </div>
 
